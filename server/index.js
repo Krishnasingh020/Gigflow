@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: 'http://localhost:5173', // Frontend URL
+    origin: process.env.CLIENT_URL || 'http://localhost:5173', // Frontend URL
     credentials: true, // Allow cookies to be sent
 }));
 
@@ -30,9 +30,13 @@ app.get('/', (req, res) => {
     res.send('GigFlow API is running...');
 });
 
-// Connect to Database and start server
-connectDB().then(() => {
+// Connect to Database
+connectDB();
+
+if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
     });
-});
+}
+
+module.exports = app;
